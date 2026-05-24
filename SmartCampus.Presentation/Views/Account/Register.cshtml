@@ -1,0 +1,124 @@
+@model SmartCampus.Presentation.Models.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Kayıt Ol";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SmartCampus</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 0;
+        }
+        .login-card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
+        }
+        .login-header {
+            background: #fff;
+            border-radius: 1rem 1rem 0 0;
+            padding: 2rem 2rem 1rem;
+            text-align: center;
+        }
+        .login-body {
+            padding: 2rem;
+        }
+        .brand-icon {
+            width: 64px;
+            height: 64px;
+            background: #0d6efd;
+            color: #fff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card login-card">
+                    <div class="login-header">
+                        <div class="brand-icon">SC</div>
+                        <h3 class="mb-1">Yeni Kullanıcı Kaydı</h3>
+                        <p class="text-muted small mb-0">SmartCampus hesabı oluşturun</p>
+                    </div>
+                    <div class="login-body">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+                        <form asp-action="Register" method="post">
+                            @Html.AntiForgeryToken()
+
+                            <div class="mb-3">
+                                <label asp-for="Name" class="form-label"></label>
+                                <input asp-for="Name" class="form-control form-control-lg" placeholder="Ad Soyad" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control form-control-lg" placeholder="ornek@bakircay.edu.tr" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Password" class="form-label"></label>
+                                <input asp-for="Password" class="form-control form-control-lg" placeholder="••••••" />
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Role" class="form-label"></label>
+                                <select asp-for="Role" class="form-select form-select-lg">
+                                    <option value="@((int)SmartCampus.Domain.Enums.Role.Student)">Öğrenci</option>
+                                    <option value="@((int)SmartCampus.Domain.Enums.Role.Teacher)">Öğretmen</option>
+                                </select>
+                                <span asp-validation-for="Role" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="PreferredNotificationType" class="form-label"></label>
+                                <select asp-for="PreferredNotificationType" class="form-select form-select-lg">
+                                    <option value="@((int)SmartCampus.Domain.Enums.NotificationType.Email)">Email</option>
+                                    <option value="@((int)SmartCampus.Domain.Enums.NotificationType.SMS)">SMS</option>
+                                    <option value="@((int)SmartCampus.Domain.Enums.NotificationType.Push)">Push</option>
+                                </select>
+                                <span asp-validation-for="PreferredNotificationType" class="text-danger small"></span>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary btn-lg">Kayıt Ol</button>
+                            </div>
+
+                            <div class="text-center">
+                                <a asp-action="Login" class="text-decoration-none">Zaten hesabınız var mı? Giriş Yap</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+@using SmartCampus.Domain.Entities
+@model SmartCampus.Presentation.Models.ViewModels.AnnouncementIndexViewModel
+@{
+    ViewData["Title"] = "Duyurular";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">@ViewData["Title"]</h2>
+    @if (Model.IsTeacher)
+    {
+        <a asp-action="Create" class="btn btn-primary">Yeni Duyuru Ekle</a>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
+@if (!Model.Announcements.Any())
+{
+    <div class="alert alert-info">Henüz duyuru bulunmuyor.</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var announcement in Model.Announcements)
+        {
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h5 class="card-title mb-1">@announcement.Title</h5>
+                            @if (announcement is ExamAnnouncement)
+                            {
+                                <span class="badge bg-danger">Sınav</span>
+                            }
+                            else if (announcement is EventAnnouncement)
+                            {
+                                <span class="badge bg-success">Etkinlik</span>
+                            }
+                        </div>
+                        <p class="card-text">@announcement.Content</p>
+                        <p class="card-text small text-muted mb-0">
+                            Yayınlayan: @(announcement.Author?.Name ?? "Bilinmiyor")
+                            | Oluşturulma: @announcement.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+                            @if (announcement is ExamAnnouncement exam)
+                            {
+                                <span> | Sınav tarihi: @exam.ExamDate.ToString("dd.MM.yyyy")</span>
+                            }
+                            else if (announcement is EventAnnouncement evt)
+                            {
+                                <span> | Etkinlik: @evt.EventDate.ToString("dd.MM.yyyy") — @evt.Location</span>
+                            }
+                        </p>
+                        @if (Model.IsTeacher
+                            && Model.CurrentUserId.HasValue
+                            && announcement.AuthorId == Model.CurrentUserId.Value)
+                        {
+                            <div class="d-flex justify-content-end gap-2 mt-3">
+                                <a asp-action="Edit" asp-route-id="@announcement.Id" class="btn btn-outline-primary btn-sm">
+                                    Düzenle
+                                </a>
+                                <form asp-action="Delete" asp-route-id="@announcement.Id" method="post" class="d-inline" onsubmit="return confirm('Bu duyuruyu silmek istediğinize emin misiniz?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
